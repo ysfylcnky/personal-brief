@@ -15,14 +15,14 @@
 ## Sprint 1: İlk uçtan uca akış
 **Hedef:** Tek kaynaktan (Youthall) ilanlar çekiliyor, kaydediliyor, sade bir sayfaya basılıyor ve 3 günde bir otomatik yayınlanıyor.
 **Görevler:**
-- [ ] İlan veri modeli: id, başlık, kurum, kategori, özet, link, son tarih, kaynak, ilk görülme tarihi
-- [ ] `kaynaklar.yaml` ve ilk toplayıcı: Youthall (önce sitenin yapısını incele, RSS/JSON var mı bak)
-- [ ] `data/ilanlar.json`: yeni ilanları ekle, aynı linki ikinci kez ekleme
-- [ ] Ham listeyi basit HTML'e bas (tasarım henüz önemli değil, link çalışsın)
-- [ ] Workflow'a cron ekle (3 günde bir 07:00 İstanbul = 04:00 UTC). Çalışma sonunda güncellenen `ilanlar.json` repoya commit edilsin
+- [x] İlan veri modeli: id, başlık, kurum, kategori, özet, link, son tarih, kaynak, ilk görülme tarihi
+- [x] `kaynaklar.yaml` ve ilk toplayıcı: Youthall (önce sitenin yapısını incele, RSS/JSON var mı bak)
+- [x] `data/ilanlar.json`: yeni ilanları ekle, aynı linki ikinci kez ekleme
+- [x] Ham listeyi basit HTML'e bas (tasarım henüz önemli değil, link çalışsın)
+- [x] Workflow'a cron ekle (3 günde bir 07:00 İstanbul = 04:00 UTC). Çalışma sonunda güncellenen `ilanlar.json` repoya commit edilsin
 **Bitti sayılır:**
 - [ ] Sayfada gerçek Youthall ilanları ve çalışan linkleri görünüyor
-- [ ] İkinci çalıştırmada aynı ilanlar tekrar eklenmiyor
+- [x] İkinci çalıştırmada aynı ilanlar tekrar eklenmiyor
 - [ ] Cron tanımlı, elle tetikleme de çalışıyor
 
 ## Sprint 2: Tasarım

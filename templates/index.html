@@ -6,6 +6,15 @@
   <title>{{ baslik }}</title>
 </head>
 <body>
-  <h1>{{ baslik }} - merhaba</h1>
+  <h1>{{ baslik }}</h1>
+  <p>{{ ilanlar|length }} ilan</p>
+  <ul>
+  {% for i in ilanlar %}
+    <li>
+      <a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a>
+      | {{ i.kurum }} | {{ i.kategori }} | {{ i.konum }} | Son tarih: {{ i.son_tarih or "-" }} | {{ i.kaynak }}
+    </li>
+  {% endfor %}
+  </ul>
 </body>
 </html>

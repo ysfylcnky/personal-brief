@@ -2,9 +2,12 @@ name: Brief
 
 on:
   workflow_dispatch:
+  schedule:
+    # 3 günde bir 07:00 İstanbul (04:00 UTC). Ayın gününe göre sayar, ay geçişinde aralık 1-2 gün kayabilir.
+    - cron: "0 4 */3 * *"
 
 permissions:
-  contents: read
+  contents: write # ilanlar.json'u repoya geri yazmak için
   pages: write
   id-token: write
 
@@ -23,6 +26,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python src/main.py
+      - name: ilanlar.json'u commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ilanlar.json
+          git diff --cached --quiet && exit 0
+          git commit -m "ilanlar.json güncellendi"
+          git pull --rebase
+          git push
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
