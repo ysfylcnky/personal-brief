@@ -10,7 +10,7 @@
 - [x] GitHub reposunu ve Pages ayarını kurmak için bana adım adım talimat ver
 **Bitti sayılır:**
 - [x] Lokalde `python src/main.py` çalışınca `site/index.html` oluşuyor
-- [ ] Actions elle tetiklenince Pages linkinde sayfa görünüyor
+- [x] Actions elle tetiklenince Pages linkinde sayfa görünüyor
 
 ## Sprint 1: İlk uçtan uca akış
 **Hedef:** Tek kaynaktan (Youthall) ilanlar çekiliyor, kaydediliyor, sade bir sayfaya basılıyor ve 3 günde bir otomatik yayınlanıyor.
