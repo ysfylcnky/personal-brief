@@ -67,11 +67,11 @@
 ## Sprint 5: Dayanıklılık ve son dokunuş
 **Hedef:** Sistem aylarca bakım istemeden çalışıyor, sorun olursa sayfada görünüyor.
 **Görevler:**
-- [ ] Her kaynağı try/except ile sar, hata olsa da devam et
-- [ ] Alt bilgide "kaynak durumu": hangi kaynak çalıştı, hangisi hata verdi, kaç ilan getirdi
-- [ ] Bir kaynak arka arkaya 2 çalıştırmada 0 ilan getirirse sayfada uyarı göster (site yapısı değişmiş olabilir)
-- [ ] `ilanlar.json` büyümesin: 60 günden eski ve süresi geçmiş ilanları temizle
-- [ ] README: yeni kaynak ekleme ve profil düzenleme rehberi
+- [x] Her kaynağı try/except ile sar, hata olsa da devam et
+- [x] Alt bilgide "kaynak durumu": hangi kaynak çalıştı, hangisi hata verdi, kaç ilan getirdi
+- [x] Bir kaynak arka arkaya 2 çalıştırmada 0 ilan getirirse sayfada uyarı göster (site yapısı değişmiş olabilir)
+- [x] `ilanlar.json` büyümesin: 60 günden eski ve süresi geçmiş ilanları temizle
+- [x] README: yeni kaynak ekleme ve profil düzenleme rehberi
 **Bitti sayılır:**
-- [ ] Bir kaynağın URL'sini bilerek bozunca diğerleri çalışıyor ve sayfada uyarı çıkıyor
-- [ ] README'yi okuyan biri yeni kaynak ekleyebiliyor
+- [x] Bir kaynağın URL'sini bilerek bozunca diğerleri çalışıyor ve sayfada uyarı çıkıyor
+- [x] README'yi okuyan biri yeni kaynak ekleyebiliyor

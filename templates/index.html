@@ -15,6 +15,9 @@
 <header class="masthead">
   <h1>Personal Brief</h1>
   <p class="meta">{{ bugun|tarih }} · Sayı {{ sayi }} · {{ yeni }} yeni fırsat · Son güncelleme {{ saat }}</p>
+  {% for ad, n in uyarilar.items() %}
+  <p class="uyari"><strong>Uyarı:</strong> {{ ad }} son {{ n }} çalıştırmada ilan getirmedi, site yapısı değişmiş olabilir.</p>
+  {% endfor %}
   <nav>
     <a href="#" class="aktif" data-filtre="">Tümü</a>
     {%- for k in ["İş & MT", "Staj", "Burs", "Sınav"] %}
@@ -87,7 +90,10 @@
   </aside>
 </main>
 
-<footer>{{ kaynak_sayisi }} kaynak · {{ taranan }} ilan tarandı, {{ elenen }} elendi</footer>
+<footer>
+  {{ kaynak_sayisi }} kaynak · {{ taranan }} ilan tarandı, {{ elenen }} elendi<br>
+  Kaynak durumu: {% for d in durumlar %}{{ d.ad }} {% if d.hata %}hata{% else %}{{ d.sayi }} ilan{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+</footer>
 
 <script>
   const linkler = document.querySelectorAll("nav a");

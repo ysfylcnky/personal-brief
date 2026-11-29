@@ -12,6 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 KOK = Path(__file__).resolve().parent.parent
 ILANLAR = KOK / "data" / "ilanlar.json"
+DURUM = KOK / "data" / "kaynak_durumu.json"
 ILK_SAYI = date(2026, 11, 29)
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -42,17 +43,29 @@ def anahtar(ilan):
 
 
 gorulen = {i["link"] for i in ilanlar} | {anahtar(i) for i in ilanlar}
+gelen = set()  # bu çalıştırmada kaynakların getirdiği link ve anahtarlar
+durumlar = []  # alt bilgideki kaynak durumu
+# Kaynak kaç çalıştırmadır üst üste 0 ilan getirdi; sonraki çalıştırmaya kadar saklanır.
+eski_sifirlar = json.loads(DURUM.read_text(encoding="utf-8")) if DURUM.exists() else {}
+sifirlar = {}
 
 for kaynak in kaynaklar:
+    ad = kaynak["ad"]
+    hata = False
     try:
         gelenler = importlib.import_module(f"toplayicilar.{kaynak['toplayici']}").topla(kaynak)
     except Exception:
-        logging.exception("%s hata verdi, atlaniyor", kaynak["ad"])
-        continue
+        logging.exception("%s hata verdi, atlaniyor", ad)
+        gelenler, hata = [], True
+    durumlar.append({"ad": ad, "sayi": len(gelenler), "hata": hata})
+    sifirlar[ad] = 0 if gelenler else eski_sifirlar.get(ad, 0) + 1
 
     yeni = 0
     for ilan in gelenler:
-        if not ilan.get("link") or ilan["link"] in gorulen or anahtar(ilan) in gorulen:
+        if not ilan.get("link"):
+            continue
+        gelen |= {ilan["link"], anahtar(ilan)}
+        if ilan["link"] in gorulen or anahtar(ilan) in gorulen:
             continue
         ilanlar.append({
             "id": hashlib.sha1(ilan["link"].encode()).hexdigest()[:12],
@@ -62,10 +75,27 @@ for kaynak in kaynaklar:
         })
         gorulen |= {ilan["link"], anahtar(ilan)}
         yeni += 1
-    logging.info("%s: %d ilan geldi, %d yeni", kaynak["ad"], len(gelenler), yeni)
+    logging.info("%s: %d ilan geldi, %d yeni", ad, len(gelenler), yeni)
+
+hatalilar = {d["ad"] for d in durumlar if d["hata"]}
+sinir = (date.fromisoformat(bugun) - timedelta(days=60)).isoformat()
+
+
+def kalsin(i):
+    """60 günden eski ve süresi geçmiş ilanları JSON'dan atar."""
+    if i["ilk_gorulme"] >= sinir or (i.get("sinav_tarihi") or "") >= bugun:
+        return True
+    if i["son_tarih"]:
+        return i["son_tarih"] >= bugun
+    # Son tarihsiz ilan kaynak hâlâ listeliyorsa kalır; silinse geri eklenip YENİ görünürdü.
+    return i["kaynak"] in hatalilar or i["link"] in gelen or anahtar(i) in gelen
+
+
+ilanlar = [i for i in ilanlar if kalsin(i)]
 
 ILANLAR.parent.mkdir(exist_ok=True)
 ILANLAR.write_text(json.dumps(ilanlar, ensure_ascii=False, indent=2), encoding="utf-8")
+DURUM.write_text(json.dumps(sifirlar, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def gecer(kelime, metin):
@@ -112,6 +142,8 @@ html = env.get_template("index.html").render(
     sinavlar=sorted((i for i in ilanlar if (i.get("sinav_tarihi") or "") >= bugun),
                     key=lambda i: i["sinav_tarihi"]),
     kaynak_sayisi=len(kaynaklar),
+    durumlar=durumlar,
+    uyarilar={ad: n for ad, n in sifirlar.items() if n >= 2},
     taranan=len(gecerli),
     elenen=len(gecerli) - len(sirali),
 )

@@ -26,13 +26,13 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python src/main.py
-      - name: ilanlar.json'u commit et
+      - name: data/ klasörünü commit et
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ilanlar.json
+          git add data/ilanlar.json data/kaynak_durumu.json
           git diff --cached --quiet && exit 0
-          git commit -m "ilanlar.json güncellendi"
+          git commit -m "ilanlar.json ve kaynak durumu güncellendi"
           git pull --rebase
           git push
       - uses: actions/upload-pages-artifact@v5

@@ -41,6 +41,12 @@ h2 a:hover, h3 a:hover, .yaklasan a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--murekkep);
   font: 14px var(--sans);
 }
+.uyari {
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--murekkep);
+  font: 14px var(--sans);
+}
 nav {
   display: flex;
   justify-content: center;
