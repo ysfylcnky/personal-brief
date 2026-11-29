@@ -1,6 +1,6 @@
 # Proje Durumu
 
-**Aktif sprint:** Sprint 4
+**Aktif sprint:** Sprint 5
 **Son güncelleme:** 2026-11-29
 
 ## Biten sprintler
@@ -8,6 +8,7 @@
 - **Sprint 1: İlk uçtan uca akış** (2026-11-29). `kaynaklar.yaml`, `src/istek.py` (robots.txt + 2 sn bekleme + User-Agent), `src/toplayicilar/youthall.py`, `data/ilanlar.json` (linke göre tekrar eklemez), sade liste şablonu, cron `0 4 */3 * *`. Youthall'dan 56 ilan yayında.
 - **Sprint 2: Tasarım** (2026-11-29). Gazete şablonu: masthead + meta satırı, sayfa içi filtreleyen kategori menüsü, manşet + 3'lü/2'li ızgara, yaklaşan son tarihler, sınav takvimi tablosu, alt bilgi. Düz CSS `templates/style.css`, 900px altında tek sütun.
 - **Sprint 3: Filtre ve puanlama** (2026-11-29). `profil.yaml`'a eşik, ağırlıklı anahtar kelimeler, eleme kelimeleri, konumlar ve başlıktan kategori kelimeleri eklendi. `main.py`'de `degerlendir()` kural motoru, süresi geçenleri gizleme, son tarih + puan sıralaması, YENİ etiketi, "N ilan tarandı, M elendi" alt bilgisi. Youthall'ın 56 ilanından 16'sı sayfada.
+- **Sprint 4: Kaynakları genişletme** (2026-11-29). 5 yeni toplayıcı: Anbean (HTML), Kariyer Kapısı (RSS), Vodafone (Eightfold JSON), TÜBİTAK (duyuru listesi), ÖSYM (sınav takvimi tablosu, ALES + YDS). Sınav takvimi kutusu dolu, kaynaklar arası tekrar kontrolü eklendi. 6 kaynak, sayfada 33 ilan (İş & MT 16, Staj 9, Sınav 5, Burs 3).
 
 ## Alınan kararlar
 - Çalışma yeri: GitHub Actions (3 günde bir 07:00 İstanbul) + GitHub Pages. Bilgisayar kapalıyken de çalışır.
@@ -37,9 +38,26 @@
 - Alt bilgi: tarandı = süresi geçmemiş ilan sayısı, elendi = bunlardan sayfaya çıkmayanlar.
 - CSS `templates/style.css`'te, `main.py` onu `site/`'a kopyalar. Izgara ritmi `:nth-child(... of :not([hidden]))` ile filtrede de korunur.
 - Mobilde sağ sütun (yaklaşan son tarihler + sınav takvimi) en üstte.
+- Tekrar kontrolü: link aynıysa ya da `anahtar()` aynıysa (kurumun ilk kelimesi + kurum adı atılmış başlığın harf/rakamları) ilan eklenmez. Kurum adı kaynağa göre değişiyor ("Vodafone" / "Vodafone Holding A.Ş") ve bazen başlıkta geçiyor.
+- RSS için `feedparser` eklenmedi, standart kütüphanedeki `xml.etree` yeterli.
+- Site JS ile çalışıyorsa ama sayfanın kendi kullandığı JSON uç noktası robots.txt'te izinliyse o okunur (Vodafone `/api/pcsx/search`). Giriş isteyen API'ler ve kaynak koddaki gömülü şifreler kullanılmaz.
+- Vodafone: URL'de sitenin kendi kıdem filtresi (`filter_seniority=0&filter_seniority=1` = Intern + Entry). Kurum "Vodafone", ham kategori "Tam Zamanlı".
+- Anbean: kartlarda son tarihin yılı yok; liste son tarihe göre azalan sıralı olduğu için yıl sıradan çıkarılır. Süresi geçmiş kart gelince sayfalama durur.
+- TÜBİTAK: sitenin "Burs" filtresi 2024'ten beri kullanılmıyor; genel duyuru listesinin ilk 2 sayfası okunur, burslar başlıktaki "burs" ile Burs kategorisine girer, diğer duyurular kategorisiz kalıp elenir.
+- ÖSYM: ALES/YDS'nin her dönemi "Sınav" kategorisinde ilan olarak tutulur (`basvuru_baslangic`, `sinav_tarihi` ek alanları). Link sınav grubu sayfası + `#dönem` (dönemleri ayırmak için). Takvim kutusu sınav günü gelmemiş dönemleri gösterir; başvurusu açık olanlar ızgarada da çıkar.
+- `profil.yaml`: `esiksiz_kategoriler: [Burs, Sınav]` puana bakmadan gösterilir. Burs, kategori kelimelerinde Staj'ın önünde. Eklenenler: `bilişim`, kamu kariyer meslekleri (`uzman/müfettiş/denetçi yardımcı`), eleme `doktora`, `yurt dışı`, `sonuçları açıklandı`, `güvenlik görevlisi`.
+- İBB, THY, Mercedes-Benz Türk eklenmedi (aşağıda nedenleri). İBB için Kariyer Kapısı kurum filtresi ve site haritası da denendi; İBB orada yok.
 
 ## Bilinen sorunlar / yarım işler
+- Sprint 4'te eklenemeyen kaynaklar:
+  - **THY** (takeoff.turkishairlines.com): ilan listesi JS ile yükleniyor, HTML'de veri yok. Atlandı.
+  - **Mercedes-Benz Türk** (Daimler Truck, jobsearch.daimlertruck.com): sonuçlar JS ile yükleniyor. Atlandı.
+  - **İBB kariyer** (kariyer.ibb.istanbul): React uygulaması, veri API'si (api2.ibb.istanbul) giriş istiyor (401). Sitenin JS dosyasında gömülü bir kullanıcı adı/şifre var ama kullanılmadı. **İBB duyuru/burs** (ibb.istanbul): veri `/_nuxt/` altından yükleniyor, robots.txt `/_nuxt`'u yasaklıyor. Atlandı.
+  - **Kamu stajı**: Kariyer Kapısı RSS'inde staj ilan türü yok, Ulusal Staj Programı giriş istiyor. Kariyer Kapısı'ndan sadece kamu iş ilanları geliyor.
+  - Toptalent ve Coderspace denenmedi (Anbean yeterliydi). Coderspace ağırlıklı etkinlik/hackathon listesi.
+- Kariyer Kapısı RSS'inde son tarih ve konum yok (sadece son ~29 ilan). İstanbul dışı kamu ilanları da sayfaya çıkıyor, süreleri bilinmiyor.
+- ÖSYM bir dönemin tarihini sonradan değiştirirse güncellenmez (ilanlar linke göre bir kez kaydediliyor).
+- TÜBİTAK ve Kariyer Kapısı ilanlarının son tarihi yok; JSON'dan temizleme Sprint 5'te.
 - Workflow'daki "ilanlar.json'u commit et" adımının commit + push kısmı Actions'ta henüz denenmedi (ilk elle çalıştırmada yeni ilan yoktu, adım doğru şekilde atlandı). Youthall'a yeni ilan gelen ilk çalıştırmada kontrol edilmeli.
-- Sınav takvimi kutusu boş ("Henüz sınav verisi yok"), veri Sprint 4'te.
 - Kelime başı eşleşme yanlış pozitif verebilir ("veri" -> "veriyoruz", "SAP" -> "Sapanca"). Örn. Burgan Muhasebe Stajyeri "uzun dönem staj" yüzünden sayfada. Gerekirse `profil.yaml`'dan ayarlanır.
 - Youthall başlıkları kurum adı içermiyor ve bazı başlık/özetler "…" ile kesik geliyor; kurum adı künye satırında gösteriliyor.

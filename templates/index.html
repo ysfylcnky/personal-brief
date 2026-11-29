@@ -30,7 +30,7 @@
     <article class="manset" data-kategori="{{ m.kategori }}">
       {% if m.ilk_gorulme == bugun %}<span class="yeni">YENİ</span>{% endif %}
       <h2><a href="{{ m.link }}" target="_blank" rel="noopener">{{ m.baslik }}</a></h2>
-      <p class="ozet">{{ m.ozet }}</p>
+      {% if m.ozet %}<p class="ozet">{{ m.ozet }}</p>{% endif %}
       <p class="tarih">{{ m.kurum }}{% if m.son_tarih %} · Son başvuru: {{ m.son_tarih|tarih(false) }} · <strong>{{ kalan_yazi(m.son_tarih) }}</strong>{% endif %}</p>
       <a class="link" href="{{ m.link }}" target="_blank" rel="noopener">Başvuru sayfasına git →</a>
     </article>
@@ -41,8 +41,8 @@
       <article data-kategori="{{ i.kategori }}">
         {% if i.ilk_gorulme == bugun %}<span class="yeni">YENİ</span>{% endif %}
         <h3><a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a></h3>
-        <p class="ozet">{{ i.ozet }}</p>
-        <p class="kunye">{{ i.kurum }} · {{ i.kaynak }}{% if i.son_tarih %} · Son başvuru {{ i.son_tarih|tarih(false) }}{% endif %}</p>
+        {% if i.ozet %}<p class="ozet">{{ i.ozet }}</p>{% endif %}
+        <p class="kunye">{{ i.kurum }}{% if i.kaynak != i.kurum %} · {{ i.kaynak }}{% endif %}{% if i.son_tarih %} · Son başvuru {{ i.son_tarih|tarih(false) }}{% endif %}</p>
         <a class="link" href="{{ i.link }}" target="_blank" rel="noopener">Başvur →</a>
       </article>
       {% endfor %}
@@ -70,7 +70,17 @@
       <h2>Sınav Takvimi</h2>
       <table>
         <thead><tr><th>Sınav</th><th>Başvuru Tarihi</th><th>Sınav Tarihi</th></tr></thead>
-        <tbody><tr><td colspan="3" class="not">Henüz sınav verisi yok.</td></tr></tbody>
+        <tbody>
+          {% for s in sinavlar %}
+          <tr>
+            <td><a href="{{ s.link }}" target="_blank" rel="noopener">{{ s.baslik }}</a></td>
+            <td>{{ s.basvuru_baslangic|tarih(false) }} – {{ s.son_tarih|tarih(false) }}</td>
+            <td>{{ s.sinav_tarihi|tarih }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="not">Henüz sınav verisi yok.</td></tr>
+          {% endfor %}
+        </tbody>
       </table>
       <a class="link" href="https://www.osym.gov.tr/" target="_blank" rel="noopener">ÖSYM'de aç →</a>
     </section>

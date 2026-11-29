@@ -25,7 +25,23 @@ bugun = simdi.date().isoformat()
 kaynaklar = yaml.safe_load((KOK / "kaynaklar.yaml").read_text(encoding="utf-8"))
 profil = yaml.safe_load((KOK / "profil.yaml").read_text(encoding="utf-8"))
 ilanlar = json.loads(ILANLAR.read_text(encoding="utf-8")) if ILANLAR.exists() else []
-gorulen = {i["link"] for i in ilanlar}
+
+
+def sade(s):
+    # "İ".lower() noktalı iki karakter verir; "ı"/"i" ayrımı da büyük harfli ve İngilizce
+    # metinlerde tutarsız. İkisini aynı harf sayarak "INTERNSHIP", "YAZILIM" da eşleşir.
+    return s.replace("İ", "i").lower().replace("ı", "i")
+
+
+def anahtar(ilan):
+    """Farklı kaynaklardaki aynı ilanı yakalar. Kurum adı kaynağa göre değişiyor
+    ("Vodafone" / "Vodafone Holding A.Ş") ve bazen başlıkta da geçiyor; bu yüzden kurumun
+    ilk kelimesi ile kurum adı atılmış başlığın harf/rakamları karşılaştırılır."""
+    kurum = (sade(ilan["kurum"] or "").split() or [""])[0]
+    return kurum, re.sub(r"\W", "", sade(ilan["baslik"]).replace(kurum, ""))
+
+
+gorulen = {i["link"] for i in ilanlar} | {anahtar(i) for i in ilanlar}
 
 for kaynak in kaynaklar:
     try:
@@ -36,7 +52,7 @@ for kaynak in kaynaklar:
 
     yeni = 0
     for ilan in gelenler:
-        if not ilan.get("link") or ilan["link"] in gorulen:
+        if not ilan.get("link") or ilan["link"] in gorulen or anahtar(ilan) in gorulen:
             continue
         ilanlar.append({
             "id": hashlib.sha1(ilan["link"].encode()).hexdigest()[:12],
@@ -44,18 +60,12 @@ for kaynak in kaynaklar:
             "kaynak": kaynak["ad"],
             "ilk_gorulme": bugun,
         })
-        gorulen.add(ilan["link"])
+        gorulen |= {ilan["link"], anahtar(ilan)}
         yeni += 1
     logging.info("%s: %d ilan geldi, %d yeni", kaynak["ad"], len(gelenler), yeni)
 
 ILANLAR.parent.mkdir(exist_ok=True)
 ILANLAR.write_text(json.dumps(ilanlar, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def sade(s):
-    # "İ".lower() noktalı iki karakter verir; "ı"/"i" ayrımı da büyük harfli ve İngilizce
-    # metinlerde tutarsız. İkisini aynı harf sayarak "INTERNSHIP", "YAZILIM" da eşleşir.
-    return s.replace("İ", "i").lower().replace("ı", "i")
 
 
 def gecer(kelime, metin):
@@ -73,7 +83,7 @@ def degerlendir(ilan):
                      if any(gecer(k, sade(ilan["baslik"])) for k in kelimeler)),
                     profil["kategoriler"].get(ilan["kategori"]))
     puan = sum(p for k, p in profil["anahtar_kelimeler"].items() if gecer(k, metin))
-    if not kategori or puan < profil["esik"]:
+    if not kategori or (puan < profil["esik"] and kategori not in profil["esiksiz_kategoriler"]):
         return None
     return {**ilan, "kategori": kategori, "puan": puan}
 
@@ -98,6 +108,9 @@ html = env.get_template("index.html").render(
     yeni=sum(i["ilk_gorulme"] == bugun for i in sirali),
     ilanlar=sirali,
     yaklasan=[i for i in sirali if i["son_tarih"]][:5],
+    # Başvurusu kapanmış olsa da sınav günü gelmemiş sınavlar takvimde kalır.
+    sinavlar=sorted((i for i in ilanlar if (i.get("sinav_tarihi") or "") >= bugun),
+                    key=lambda i: i["sinav_tarihi"]),
     kaynak_sayisi=len(kaynaklar),
     taranan=len(gecerli),
     elenen=len(gecerli) - len(sirali),

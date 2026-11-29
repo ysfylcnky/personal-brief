@@ -128,6 +128,7 @@ table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
 th { font: 600 13px var(--sans); text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--murekkep); }
 td { padding: 10px 4px; border-bottom: 1px solid var(--ayirici); font-size: 14px; }
 td.not { color: var(--ikincil); font: 13px var(--sans); }
+td:first-child { white-space: nowrap; }  /* "2027-ALES/1" bölünmesin */
 
 footer {
   margin-top: 32px;

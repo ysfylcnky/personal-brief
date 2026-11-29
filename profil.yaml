@@ -22,6 +22,7 @@ anahtar_kelimeler:
   information technology: 3
   bilgi teknoloji: 3
   bilgi işlem: 3
+  bilişim: 3
   iş analisti: 3
   business analyst: 3
   analytics: 2
@@ -38,6 +39,10 @@ anahtar_kelimeler:
   uzun dönem: 2
   long term: 2
   long-term: 2
+  # Kamuda yeni mezunun girdiği kariyer meslekler (MT'nin kamudaki karşılığı)
+  uzman yardımcı: 2
+  müfettiş yardımcı: 2
+  denetçi yardımcı: 2
   # staj/intern burada yok: kategori zaten onu söylüyor, düz staj tek başına eşiği geçmesin.
 
 # Bunlardan biri geçen ilan puanına bakılmadan elenir.
@@ -54,6 +59,11 @@ eleme_kelimeleri:
   - years of experience
   - engelli
   - disabilit
+  - güvenlik görevlisi  # "güvenlik" puanı siber güvenlik için; kamu koruma/güvenlik ilanları değil
+  # TÜBİTAK duyuruları: lisansüstü sonrası burslar, yurt dışı ve sonuç duyuruları
+  - doktora
+  - yurt dışı
+  - sonuçları açıklandı
 
 # Konumu bunlardan birini içermeyen ilan elenir. Konumu boş olan ilan kalır.
 konumlar:
@@ -65,13 +75,31 @@ konumlar:
 
 # Menü kategorisi önce başlıktaki bu kelimelerden bulunur ("Uzun Dönem İK Stajyeri" -> Staj).
 # Bulunamazsa kaynağın ham etiketine (aşağıda) bakılır. Kategorisi bulunamayan ilan elenir.
+# Sıra önemli: "Stajyer Araştırmacı Burs Programı" Staj değil Burs olsun diye Burs önde.
 kategori_kelimeleri:
-  Staj: [staj, intern]
   Burs: [burs, scholarship]
+  Staj: [staj, intern]
   İş & MT: [management trainee, new graduate, yeni mezun, graduate]
+
+# Bu kategorilerdeki ilanlar puana bakılmadan gösterilir (eleme ve konum kuralları yine geçerli).
+# Burs ve sınav duyurularında ilgi alanı kelimeleri genelde geçmiyor.
+esiksiz_kategoriler: [Burs, Sınav]
 
 # Kaynakların ham kategori etiketi -> menü kategorisi (İş & MT, Staj, Burs, Sınav).
 kategoriler:
+  # Youthall
   Stajyer: Staj
-  Tam Zamanlı: İş & MT
+  Tam Zamanlı: İş & MT  # Anbean ve Vodafone da
   Management Trainee: İş & MT
+  # Anbean
+  Staj: Staj
+  Uzun Dönem Staj: Staj
+  Yeni Mezun Programı: İş & MT
+  MT Programı: İş & MT
+  Genç Yetenek Programı: İş & MT
+  # Kariyer Kapısı
+  A Grubu Memur (Kariyer Meslek): İş & MT
+  B Grubu Memur: İş & MT
+  Sözleşmeli Personel İlanları: İş & MT
+  # ÖSYM
+  Sınav: Sınav

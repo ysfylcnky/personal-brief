@@ -2,3 +2,26 @@
 - ad: Youthall
   toplayici: youthall
   url: https://www.youthall.com/tr/is-ilanlari/
+
+- ad: Anbean
+  toplayici: anbean
+  url: https://anbeankampus.co/ilanlar/
+
+- ad: Kariyer Kapısı
+  toplayici: kariyerkapisi
+  url: https://kariyerkapisi.gov.tr/RSS
+
+- ad: Vodafone
+  toplayici: vodafone
+  # filter_seniority: 0 = Intern, 1 = Entry (sitenin kendi kıdem filtresi)
+  url: https://jobs.vodafone.com/api/pcsx/search?domain=vodafone.com&location=turkey&sort_by=timestamp&filter_seniority=0&filter_seniority=1
+
+- ad: TÜBİTAK
+  toplayici: tubitak
+  url: https://tubitak.gov.tr/tr/duyuru
+  sayfa: 2  # en yeni 2 sayfa (sayfa başına 18 duyuru)
+
+- ad: ÖSYM
+  toplayici: osym
+  url: https://www.osym.gov.tr/Sayfa/SinavTakvimi
+  sinavlar: [ALES, YDS]  # takvimdeki kısa adlar

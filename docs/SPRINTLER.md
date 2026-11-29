@@ -54,15 +54,15 @@
 ## Sprint 4: Kaynakları genişletme
 **Hedef:** Kamu, sınav, burs ve hedef şirket kaynakları eklenmiş durumda.
 **Görevler:**
-- [ ] Kariyer Kapısı (kamu stajı ve ilanları) ve İBB (kariyer + burs duyuruları)
-- [ ] ÖSYM sınav takvimi: ALES ve YDS başvuru tarihleri "Sınav Takvimi" kutusunda
-- [ ] TÜBİTAK BİDEB burs duyuruları
-- [ ] Hedef şirketler (THY, Vodafone, Mercedes-Benz Türk): her biri için çekilebilir mi incele. JS ağırlıklıysa atla ve `docs/DURUM.md`'ye not düş
-- [ ] Toptalent / Anbean / Coderspace'ten en az biri
+- [x] Kariyer Kapısı (kamu stajı ve ilanları) ve İBB (kariyer + burs duyuruları) — İBB çekilemedi, alternatif yok; bırakıldı (bkz. DURUM)
+- [x] ÖSYM sınav takvimi: ALES ve YDS başvuru tarihleri "Sınav Takvimi" kutusunda
+- [x] TÜBİTAK BİDEB burs duyuruları
+- [x] Hedef şirketler (THY, Vodafone, Mercedes-Benz Türk): her biri için çekilebilir mi incele. JS ağırlıklıysa atla ve `docs/DURUM.md`'ye not düş
+- [x] Toptalent / Anbean / Coderspace'ten en az biri
 **Bitti sayılır:**
-- [ ] En az 6 kaynak `kaynaklar.yaml`'da ve çalışıyor
-- [ ] Sınav takvimi sayfada görünüyor
-- [ ] Farklı kaynaklardan gelen aynı ilan tek kez görünüyor
+- [x] En az 6 kaynak `kaynaklar.yaml`'da ve çalışıyor
+- [x] Sınav takvimi sayfada görünüyor
+- [x] Farklı kaynaklardan gelen aynı ilan tek kez görünüyor
 
 ## Sprint 5: Dayanıklılık ve son dokunuş
 **Hedef:** Sistem aylarca bakım istemeden çalışıyor, sorun olursa sayfada görünüyor.
