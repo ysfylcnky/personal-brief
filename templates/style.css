@@ -1,0 +1,144 @@
+:root {
+  --kagit: #F8F3E6;
+  --murekkep: #1A1A1A;
+  --ikincil: #555;
+  --vurgu: #A11D1D;
+  --ayirici: #CFC8B8;
+  --serif-baslik: "Playfair Display", Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 24px;
+  background: var(--kagit);
+  color: var(--murekkep);
+  font: 16px/1.5 var(--serif);
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--serif-baslik); margin: 0; line-height: 1.15; }
+h2 a:hover, h3 a:hover, .yaklasan a:hover { text-decoration: underline; }
+
+.link {
+  font: 600 14px var(--sans);
+  color: var(--vurgu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Masthead */
+.masthead { text-align: center; }
+.masthead h1 { font-size: 72px; padding: 20px 0 10px; letter-spacing: -0.5px; }
+.meta {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--murekkep);
+  border-bottom: 1px solid var(--murekkep);
+  font: 14px var(--sans);
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--murekkep);
+  font: 15px var(--sans);
+}
+nav a { padding: 0 24px; }
+nav a + a { border-left: 1px solid var(--murekkep); }
+nav a.aktif {
+  color: var(--vurgu);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Sayfa: sol 2/3, sağ 1/3 */
+.sayfa {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  padding-top: 24px;
+}
+
+/* Izgaradaki ilk sütunun sol çizgisi taşar ve burada kırpılır. */
+.sol { overflow: hidden; }
+
+.manset { padding-bottom: 20px; }
+.manset h2 { font-size: 48px; }
+.manset .ozet { font-size: 19px; margin: 12px 0; }
+.manset .tarih { font-size: 17px; margin: 0 0 8px; }
+.manset strong { color: var(--vurgu); font-weight: 600; }
+.manset .link { font-size: 15px; }
+
+.izgara {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-left: -19px;
+}
+.izgara article {
+  grid-column: span 2;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--murekkep);
+  border-left: 1px solid var(--ayirici);
+}
+/* Referanstaki gibi 3'lü satırı 2'li satır izler; gizlenen ilanlar sayılmaz. */
+.izgara article:nth-child(5n+4 of :not([hidden])),
+.izgara article:nth-child(5n+5 of :not([hidden])) { grid-column: span 3; }
+.izgara h3 { font-size: 21px; }
+.izgara .ozet { font-size: 14px; margin: 8px 0; }
+.kunye { font: 13px var(--sans); color: var(--ikincil); margin: 0 0 6px; }
+
+.bos { font: 15px var(--sans); color: var(--ikincil); }
+
+/* Sağ sütun */
+.sag { border-left: 1px solid var(--murekkep); padding-left: 24px; }
+.sag section + section { margin-top: 36px; }
+.sag h2 { font-size: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--murekkep); }
+
+.yaklasan { list-style: none; margin: 0; padding: 0; }
+.yaklasan li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ayirici);
+}
+.yaklasan a { font-weight: 600; font-size: 15px; }
+.yaklasan span { display: block; font: 12px var(--sans); color: var(--ikincil); }
+.yaklasan strong { font-weight: 600; white-space: nowrap; }
+.yaklasan li:first-child strong { color: var(--vurgu); }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+th { font: 600 13px var(--sans); text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--murekkep); }
+td { padding: 10px 4px; border-bottom: 1px solid var(--ayirici); font-size: 14px; }
+td.not { color: var(--ikincil); font: 13px var(--sans); }
+
+footer {
+  margin-top: 32px;
+  padding: 12px 0 24px;
+  border-top: 1px solid var(--murekkep);
+  text-align: center;
+  font: 12px var(--sans);
+  color: var(--ikincil);
+}
+
+/* Telefon ve dar ekran: tek sütun */
+@media (max-width: 900px) {
+  body { padding: 0 16px; }
+  .masthead h1 { font-size: 44px; padding-top: 14px; }
+  .meta { font-size: 12px; }
+  nav a { padding: 0 12px; }
+  .sayfa { grid-template-columns: 1fr; }
+  .manset h2 { font-size: 32px; }
+  .manset .ozet { font-size: 17px; }
+  .izgara { display: block; }
+  .sag { order: -1; border-left: 0; padding-left: 0; }
+}

@@ -1,0 +1,6 @@
+# Kaynakların ham kategori etiketi -> sayfadaki menü kategorisi (İş & MT, Staj, Burs, Sınav).
+# Listede olmayan etiketler sadece "Tümü" altında görünür.
+kategoriler:
+  Stajyer: Staj
+  Tam Zamanlı: İş & MT
+  Management Trainee: İş & MT

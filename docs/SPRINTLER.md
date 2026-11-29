@@ -28,15 +28,15 @@
 ## Sprint 2: Tasarım
 **Hedef:** `docs/TASARIM.md` kurallarına uyan, gazete görünümlü, linkli ve mobil uyumlu nihai şablon.
 **Görevler:**
-- [ ] `docs/TASARIM.md` dosyasını ve seçilen referans görseli (`referans-2-...-SECILEN.png`) incele
-- [ ] Masthead, meta satırı ve kategori menüsü (menü sayfa içinde filtreler, birkaç satır JS yeterli)
-- [ ] Sol bölüm: manşet + haber ızgarası. Sağ bölüm: yaklaşan son tarihler + sınav takvimi tablosu
-- [ ] Alt bilgi satırı (taranan kaynak / elenen ilan) ve mobil görünüm (tek sütun)
-- [ ] Ekran görüntüsünü referansla yan yana koyup farkları bana raporla
+- [x] `docs/TASARIM.md` dosyasını ve seçilen referans görseli (`referans-2-...-SECILEN.png`) incele
+- [x] Masthead, meta satırı ve kategori menüsü (menü sayfa içinde filtreler, birkaç satır JS yeterli)
+- [x] Sol bölüm: manşet + haber ızgarası. Sağ bölüm: yaklaşan son tarihler + sınav takvimi tablosu
+- [x] Alt bilgi satırı (taranan kaynak / elenen ilan) ve mobil görünüm (tek sütun)
+- [x] Ekran görüntüsünü referansla yan yana koyup farkları bana raporla
 **Bitti sayılır:**
-- [ ] Sayfa referans görselin modern hali gibi görünüyor, "Asla olmayacaklar" listesinden hiçbir şey yok
-- [ ] Her ilanda tıklanabilir başvuru linki var
-- [ ] Telefonda düzgün okunuyor
+- [x] Sayfa referans görselin modern hali gibi görünüyor, "Asla olmayacaklar" listesinden hiçbir şey yok
+- [x] Her ilanda tıklanabilir başvuru linki var
+- [x] Telefonda düzgün okunuyor
 
 ## Sprint 3: Filtre ve puanlama
 **Hedef:** Sadece bana uygun ilanlar, en uygundan ve en acilden başlayarak gösteriliyor.

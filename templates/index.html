@@ -3,18 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ baslik }}</title>
+  <title>Personal Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>{{ baslik }}</h1>
-  <p>{{ ilanlar|length }} ilan</p>
-  <ul>
-  {% for i in ilanlar %}
-    <li>
-      <a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a>
-      | {{ i.kurum }} | {{ i.kategori }} | {{ i.konum }} | Son tarih: {{ i.son_tarih or "-" }} | {{ i.kaynak }}
-    </li>
-  {% endfor %}
-  </ul>
+{% macro kalan_yazi(s) %}{% set k = s|kalan %}{% if k < 0 %}süresi doldu{% elif k == 0 %}bugün son gün{% else %}{{ k }} gün kaldı{% endif %}{% endmacro %}
+
+<header class="masthead">
+  <h1>Personal Brief</h1>
+  <p class="meta">{{ bugun|tarih }} · Sayı {{ sayi }} · {{ yeni }} yeni fırsat · Son güncelleme {{ saat }}</p>
+  <nav>
+    <a href="#" class="aktif" data-filtre="">Tümü</a>
+    {%- for k in ["İş & MT", "Staj", "Burs", "Sınav"] %}
+    <a href="#" data-filtre="{{ k }}">{{ k }}</a>
+    {%- endfor %}
+  </nav>
+</header>
+
+<main class="sayfa">
+  <div class="sol">
+    {% if ilanlar %}
+    {% set m = ilanlar[0] %}
+    <article class="manset" data-kategori="{{ kategoriler.get(m.kategori, '') }}">
+      <h2><a href="{{ m.link }}" target="_blank" rel="noopener">{{ m.baslik }}</a></h2>
+      <p class="ozet">{{ m.ozet }}</p>
+      <p class="tarih">{{ m.kurum }}{% if m.son_tarih %} · Son başvuru: {{ m.son_tarih|tarih(false) }} · <strong>{{ kalan_yazi(m.son_tarih) }}</strong>{% endif %}</p>
+      <a class="link" href="{{ m.link }}" target="_blank" rel="noopener">Başvuru sayfasına git →</a>
+    </article>
+    {% endif %}
+
+    <div class="izgara">
+      {% for i in ilanlar[1:] %}
+      <article data-kategori="{{ kategoriler.get(i.kategori, '') }}">
+        <h3><a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a></h3>
+        <p class="ozet">{{ i.ozet }}</p>
+        <p class="kunye">{{ i.kurum }} · {{ i.kaynak }}{% if i.son_tarih %} · Son başvuru {{ i.son_tarih|tarih(false) }}{% endif %}</p>
+        <a class="link" href="{{ i.link }}" target="_blank" rel="noopener">Başvur →</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="bos" {% if ilanlar %}hidden{% endif %}>Bu bölümde şu an fırsat yok.</p>
+  </div>
+
+  <aside class="sag">
+    <section>
+      <h2>Yaklaşan Son Tarihler</h2>
+      <ol class="yaklasan">
+        {% for i in yaklasan %}
+        <li>
+          <div>
+            <a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a>
+            <span>{{ i.kurum }} · Son başvuru: {{ i.son_tarih|tarih }}</span>
+          </div>
+          <strong>{{ kalan_yazi(i.son_tarih) }}</strong>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Sınav Takvimi</h2>
+      <table>
+        <thead><tr><th>Sınav</th><th>Başvuru Tarihi</th><th>Sınav Tarihi</th></tr></thead>
+        <tbody><tr><td colspan="3" class="not">Henüz sınav verisi yok.</td></tr></tbody>
+      </table>
+      <a class="link" href="https://www.osym.gov.tr/" target="_blank" rel="noopener">ÖSYM'de aç →</a>
+    </section>
+  </aside>
+</main>
+
+<footer>{{ kaynak_sayisi }} kaynak tarandı · {{ ilanlar|length }} ilan · {{ elenen }} ilan elendi</footer>
+
+<script>
+  const linkler = document.querySelectorAll("nav a");
+  linkler.forEach(a => a.onclick = e => {
+    e.preventDefault();
+    linkler.forEach(x => x.classList.toggle("aktif", x === a));
+    let gorunen = 0;
+    document.querySelectorAll(".sol article").forEach(m => {
+      m.hidden = !!a.dataset.filtre && m.dataset.kategori !== a.dataset.filtre;
+      if (!m.hidden) gorunen++;
+    });
+    document.querySelector(".bos").hidden = gorunen > 0;
+  });
+</script>
 </body>
 </html>
