@@ -3,7 +3,7 @@
 Kişisel fırsat gazetesi. 3 günde bir kendiliğinden çalışır. Staj, iş/MT, burs ve sınav fırsatlarını belirlenen kaynaklardan toplar, profilime uymayanları kural tabanlı olarak eler. Kalanları gazete sayfası gibi bir statik siteye basar ve GitHub Pages'te yayınlar.
 
 ## Teknoloji
-- Python 3.12
+- Python 3.13
 - requests + BeautifulSoup (sayfa çekme), feedparser (RSS varsa)
 - PyYAML: `profil.yaml` (puanlama kuralları) ve `kaynaklar.yaml` (kaynak listesi)
 - Jinja2: HTML şablonu, düz CSS (framework yok, JS minimum)

@@ -19,7 +19,7 @@
 - Tasarım: "Modern dijital gazete" (referans-2) seçildi, arka plan hafif kırık sarı olacak. Kurallar `docs/TASARIM.md`'de.
 - Repo: `ysfylcnky/personal-brief` (public), Pages kaynağı "GitHub Actions".
 - Yayın: resmi Pages action'ları (`upload-pages-artifact` + `deploy-pages`), `gh-pages` dalı yok. Build ve deploy ayrı job, çünkü tek job'da deploy yeni yüklenen artifact'ı göremedi.
-- Python: Actions'ta 3.12, lokal `.venv` 3.13 (makinede 3.12 yok).
+- Python: Actions ve lokal `.venv` 3.13. 3.12 robots.txt'te ilk eşleşen kurala bakıyor ve Vodafone'un `Disallow: /` + `Allow: /api/pcsx` kuralını yasak sayıyordu; 3.13 standarttaki (RFC 9309) en uzun eşleşmeye uyuyor.
 - `requirements.txt` sadece doğrudan kullanılan paketleri sabit sürümle tutar (requests, beautifulsoup4, PyYAML, Jinja2).
 - `site/` üretilen çıktı, repoya girmez (`.gitignore`).
 - Toplayıcılar `src/toplayicilar/<ad>.py` içinde, her biri `topla(kaynak)` fonksiyonu sunar. `kaynaklar.yaml`'daki `toplayici` alanı dosya adını verir. Sayfa çekmek için hep `istek.getir()` kullanılır.
