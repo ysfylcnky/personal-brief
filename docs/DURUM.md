@@ -1,6 +1,6 @@
 # Proje Durumu
 
-**Aktif sprint:** Yok, plandaki tüm sprintler (0-5) bitti
+**Aktif sprint:** Yok, plandaki tüm sprintler (0-5) bitti. Proje kapandı.
 **Son güncelleme:** 2026-11-29
 
 ## Biten sprintler
@@ -9,7 +9,7 @@
 - **Sprint 2: Tasarım** (2026-11-29). Gazete şablonu: masthead + meta satırı, sayfa içi filtreleyen kategori menüsü, manşet + 3'lü/2'li ızgara, yaklaşan son tarihler, sınav takvimi tablosu, alt bilgi. Düz CSS `templates/style.css`, 900px altında tek sütun.
 - **Sprint 3: Filtre ve puanlama** (2026-11-29). `profil.yaml`'a eşik, ağırlıklı anahtar kelimeler, eleme kelimeleri, konumlar ve başlıktan kategori kelimeleri eklendi. `main.py`'de `degerlendir()` kural motoru, süresi geçenleri gizleme, son tarih + puan sıralaması, YENİ etiketi, "N ilan tarandı, M elendi" alt bilgisi. Youthall'ın 56 ilanından 16'sı sayfada.
 - **Sprint 4: Kaynakları genişletme** (2026-11-29). 5 yeni toplayıcı: Anbean (HTML), Kariyer Kapısı (RSS), Vodafone (Eightfold JSON), TÜBİTAK (duyuru listesi), ÖSYM (sınav takvimi tablosu, ALES + YDS). Sınav takvimi kutusu dolu, kaynaklar arası tekrar kontrolü eklendi. 6 kaynak, sayfada 33 ilan (İş & MT 16, Staj 9, Sınav 5, Burs 3).
-- **Sprint 5: Dayanıklılık ve son dokunuş** (2026-11-29). Alt bilgide kaynak durumu (kaynak başına ilan sayısı ya da "hata"), üst üste 2+ çalıştırmada 0 ilan getiren kaynak için meta satırının altında uyarı, `ilanlar.json` temizliği (60 gün + süresi geçmiş), README'de yeni kaynak ekleme ve `profil.yaml` rehberi. Anbean URL'si bozularak test edildi: diğer kaynaklar çalıştı, uyarı çıktı.
+- **Sprint 5: Dayanıklılık ve son dokunuş** (2026-11-29). Alt bilgide kaynak durumu (kaynak başına ilan sayısı ya da "hata"), üst üste 2+ çalıştırmada 0 ilan getiren kaynak için meta satırının altında uyarı, `ilanlar.json` temizliği (60 gün + süresi geçmiş), README'de yeni kaynak ekleme ve `profil.yaml` rehberi. Anbean URL'si bozularak test edildi: diğer kaynaklar çalıştı, uyarı çıktı. Actions'ta bot commit + push adımı ilk kez denendi ve çalıştı. Python 3.13'e geçildi (Vodafone robots.txt), son Actions çalıştırmasında 6 kaynağın hepsi çalıştı.
 
 ## Alınan kararlar
 - Çalışma yeri: GitHub Actions (3 günde bir 07:00 İstanbul) + GitHub Pages. Bilgisayar kapalıyken de çalışır.
@@ -63,6 +63,6 @@
 - Kariyer Kapısı RSS'inde son tarih ve konum yok (sadece son ~29 ilan). İstanbul dışı kamu ilanları da sayfaya çıkıyor, süreleri bilinmiyor.
 - ÖSYM bir dönemin tarihini sonradan değiştirirse güncellenmez (ilanlar linke göre bir kez kaydediliyor).
 - Son tarihi olmayan ilanlar (TÜBİTAK, Kariyer Kapısı, Vodafone, Youthall programları) kaynak listelediği sürece sayfada kalır; ancak kaynaktan düşüp 60 günü geçince JSON'dan silinir.
-- Workflow'daki "ilanlar.json'u commit et" adımının commit + push kısmı Actions'ta henüz denenmedi (ilk elle çalıştırmada yeni ilan yoktu, adım doğru şekilde atlandı). Youthall'a yeni ilan gelen ilk çalıştırmada kontrol edilmeli. Sprint 5'te adım `data/kaynak_durumu.json`'u da ekleyecek şekilde değişti; ilk Actions çalıştırmasında bu dosya ilk kez commit edilmiş olacak.
+- ÖSYM, Actions'taki ilk denemede bağlantı zaman aşımına düştü (30 sn), sonraki çalıştırmada çalıştı. Tekrarlarsa alt bilgide "hata" ve 2. seferde uyarı olarak görünür; sürekli olursa ÖSYM yurt dışı IP'lerini engelliyor olabilir.
 - Kelime başı eşleşme yanlış pozitif verebilir ("veri" -> "veriyoruz", "SAP" -> "Sapanca"). Örn. Burgan Muhasebe Stajyeri "uzun dönem staj" yüzünden sayfada. Gerekirse `profil.yaml`'dan ayarlanır.
 - Youthall başlıkları kurum adı içermiyor ve bazı başlık/özetler "…" ile kesik geliyor; kurum adı künye satırında gösteriliyor.
