@@ -97,6 +97,14 @@ nav a.aktif {
 
 .bos { font: 15px var(--sans); color: var(--ikincil); }
 
+.yeni {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 11px var(--sans);
+  letter-spacing: 1px;
+  color: var(--vurgu);
+}
+
 /* Sağ sütun */
 .sag { border-left: 1px solid var(--murekkep); padding-left: 24px; }
 .sag section + section { margin-top: 36px; }

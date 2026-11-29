@@ -2,6 +2,7 @@ import hashlib
 import importlib
 import json
 import logging
+import re
 import shutil
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -51,6 +52,32 @@ ILANLAR.parent.mkdir(exist_ok=True)
 ILANLAR.write_text(json.dumps(ilanlar, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def sade(s):
+    # "İ".lower() noktalı iki karakter verir; "ı"/"i" ayrımı da büyük harfli ve İngilizce
+    # metinlerde tutarsız. İkisini aynı harf sayarak "INTERNSHIP", "YAZILIM" da eşleşir.
+    return s.replace("İ", "i").lower().replace("ı", "i")
+
+
+def gecer(kelime, metin):
+    return re.search(r"\b" + re.escape(sade(kelime)), metin)
+
+
+def degerlendir(ilan):
+    """profil.yaml'a göre menü kategorisi ve puan ekler; elenen ilan için None döner."""
+    metin = sade(f"{ilan['baslik']} {ilan['ozet'] or ''}")
+    if any(gecer(k, metin) for k in profil["eleme_kelimeleri"]):
+        return None
+    if ilan["konum"] and not any(gecer(k, sade(ilan["konum"])) for k in profil["konumlar"]):
+        return None
+    kategori = next((kat for kat, kelimeler in profil["kategori_kelimeleri"].items()
+                     if any(gecer(k, sade(ilan["baslik"])) for k in kelimeler)),
+                    profil["kategoriler"].get(ilan["kategori"]))
+    puan = sum(p for k, p in profil["anahtar_kelimeler"].items() if gecer(k, metin))
+    if not kategori or puan < profil["esik"]:
+        return None
+    return {**ilan, "kategori": kategori, "puan": puan}
+
+
 def tarih(s, yil=True):
     d = date.fromisoformat(s)
     return f"{d.day} {AYLAR[d.month - 1]}" + (f" {d.year}" if yil else "")
@@ -60,18 +87,20 @@ env = Environment(loader=FileSystemLoader(KOK / "templates"), autoescape=True)
 env.filters["tarih"] = tarih
 env.filters["kalan"] = lambda s: (date.fromisoformat(s) - date.fromisoformat(bugun)).days
 
-# Süresi geçenler sona, kalanlar son tarihe göre; son tarihi olmayanlar onlardan önce en sonda.
-sirali = sorted(ilanlar, key=lambda i: ((i["son_tarih"] or "9999") < bugun, i["son_tarih"] or "9999"))
+gecerli = [i for i in ilanlar if not i["son_tarih"] or i["son_tarih"] >= bugun]
+uygun = [d for i in gecerli if (d := degerlendir(i))]
+# Önce en acil, aynı günde en uygun; son tarihi olmayanlar en sonda.
+sirali = sorted(uygun, key=lambda i: (i["son_tarih"] or "9999", -i["puan"]))
 html = env.get_template("index.html").render(
     bugun=bugun,
     sayi=(date.fromisoformat(bugun) - ILK_SAYI).days // 3 + 1,
     saat=simdi.strftime("%H:%M"),
-    yeni=sum(i["ilk_gorulme"] == bugun for i in ilanlar),
+    yeni=sum(i["ilk_gorulme"] == bugun for i in sirali),
     ilanlar=sirali,
-    yaklasan=[i for i in sirali if i["son_tarih"] and i["son_tarih"] >= bugun][:5],
-    kategoriler=profil["kategoriler"],
+    yaklasan=[i for i in sirali if i["son_tarih"]][:5],
     kaynak_sayisi=len(kaynaklar),
-    elenen=0,
+    taranan=len(gecerli),
+    elenen=len(gecerli) - len(sirali),
 )
 
 (KOK / "site").mkdir(exist_ok=True)

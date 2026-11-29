@@ -1,5 +1,76 @@
-# Kaynakların ham kategori etiketi -> sayfadaki menü kategorisi (İş & MT, Staj, Burs, Sınav).
-# Listede olmayan etiketler sadece "Tümü" altında görünür.
+# Kelimeler ilanın başlık ve özetinde büyük/küçük harf ve ı/i farkı gözetmeden,
+# kelime başında aranır: "veri" -> "verileri" de eşleşir, "SAP" -> "Sapanca" da eşleşir.
+
+# Puanı bu değerin altında kalan ilan sayfaya basılmaz.
+esik: 2
+
+# Kelime: puan. Bir ilanın puanı, içinde geçen kelimelerin puanları toplamıdır.
+anahtar_kelimeler:
+  # İlgi alanları
+  veri: 3
+  data: 3
+  sql: 3
+  oracle: 3
+  siber: 3
+  cyber: 3
+  security: 2
+  güvenlik: 2
+  erp: 3
+  sap: 3
+  yazılım: 3
+  software: 3
+  information technology: 3
+  bilgi teknoloji: 3
+  bilgi işlem: 3
+  iş analisti: 3
+  business analyst: 3
+  analytics: 2
+  analitik: 2
+  cloud: 2
+  bulut: 2
+  infrastructure: 2
+  altyapı: 1  # şirket tanıtımlarında çok geçiyor
+  # Kariyer aşaması
+  yeni mezun: 2
+  new graduate: 2
+  management trainee: 2
+  mt: 2
+  uzun dönem: 2
+  long term: 2
+  long-term: 2
+  # staj/intern burada yok: kategori zaten onu söylüyor, düz staj tek başına eşiği geçmesin.
+
+# Bunlardan biri geçen ilan puanına bakılmadan elenir.
+eleme_kelimeleri:
+  - kıdemli
+  - senior
+  - sr.
+  - deneyimli
+  - tecrübeli
+  - 2+ yıl
+  - 3+ yıl
+  - 5+ yıl
+  - yıl deneyim
+  - years of experience
+  - engelli
+  - disabilit
+
+# Konumu bunlardan birini içermeyen ilan elenir. Konumu boş olan ilan kalır.
+konumlar:
+  - istanbul
+  - uzaktan
+  - remote
+  - hibrit
+  - hybrid
+
+# Menü kategorisi önce başlıktaki bu kelimelerden bulunur ("Uzun Dönem İK Stajyeri" -> Staj).
+# Bulunamazsa kaynağın ham etiketine (aşağıda) bakılır. Kategorisi bulunamayan ilan elenir.
+kategori_kelimeleri:
+  Staj: [staj, intern]
+  Burs: [burs, scholarship]
+  İş & MT: [management trainee, new graduate, yeni mezun, graduate]
+
+# Kaynakların ham kategori etiketi -> menü kategorisi (İş & MT, Staj, Burs, Sınav).
 kategoriler:
   Stajyer: Staj
   Tam Zamanlı: İş & MT

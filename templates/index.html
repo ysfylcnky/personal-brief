@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-{% macro kalan_yazi(s) %}{% set k = s|kalan %}{% if k < 0 %}süresi doldu{% elif k == 0 %}bugün son gün{% else %}{{ k }} gün kaldı{% endif %}{% endmacro %}
+{% macro kalan_yazi(s) %}{% set k = s|kalan %}{% if k == 0 %}bugün son gün{% else %}{{ k }} gün kaldı{% endif %}{% endmacro %}
 
 <header class="masthead">
   <h1>Personal Brief</h1>
@@ -27,7 +27,8 @@
   <div class="sol">
     {% if ilanlar %}
     {% set m = ilanlar[0] %}
-    <article class="manset" data-kategori="{{ kategoriler.get(m.kategori, '') }}">
+    <article class="manset" data-kategori="{{ m.kategori }}">
+      {% if m.ilk_gorulme == bugun %}<span class="yeni">YENİ</span>{% endif %}
       <h2><a href="{{ m.link }}" target="_blank" rel="noopener">{{ m.baslik }}</a></h2>
       <p class="ozet">{{ m.ozet }}</p>
       <p class="tarih">{{ m.kurum }}{% if m.son_tarih %} · Son başvuru: {{ m.son_tarih|tarih(false) }} · <strong>{{ kalan_yazi(m.son_tarih) }}</strong>{% endif %}</p>
@@ -37,7 +38,8 @@
 
     <div class="izgara">
       {% for i in ilanlar[1:] %}
-      <article data-kategori="{{ kategoriler.get(i.kategori, '') }}">
+      <article data-kategori="{{ i.kategori }}">
+        {% if i.ilk_gorulme == bugun %}<span class="yeni">YENİ</span>{% endif %}
         <h3><a href="{{ i.link }}" target="_blank" rel="noopener">{{ i.baslik }}</a></h3>
         <p class="ozet">{{ i.ozet }}</p>
         <p class="kunye">{{ i.kurum }} · {{ i.kaynak }}{% if i.son_tarih %} · Son başvuru {{ i.son_tarih|tarih(false) }}{% endif %}</p>
@@ -75,7 +77,7 @@
   </aside>
 </main>
 
-<footer>{{ kaynak_sayisi }} kaynak tarandı · {{ ilanlar|length }} ilan · {{ elenen }} ilan elendi</footer>
+<footer>{{ kaynak_sayisi }} kaynak · {{ taranan }} ilan tarandı, {{ elenen }} elendi</footer>
 
 <script>
   const linkler = document.querySelectorAll("nav a");

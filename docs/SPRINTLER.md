@@ -41,15 +41,15 @@
 ## Sprint 3: Filtre ve puanlama
 **Hedef:** Sadece bana uygun ilanlar, en uygundan ve en acilden başlayarak gösteriliyor.
 **Görevler:**
-- [ ] `profil.yaml`: ağırlıklı anahtar kelimeler (veri, SQL, Oracle, siber güvenlik, ERP, SAP, yazılım, iş analisti, yeni mezun, uzun dönem staj, MT…), eleme kelimeleri (kıdemli, senior, 3+ yıl…), konum (İstanbul / uzaktan / hibrit)
-- [ ] Kural motoru: puan hesapla, eşik altını ve elenenleri çıkar
-- [ ] Kategori atama (İş & MT / Staj / Burs / Sınav) ve sıralama (son tarih, puan)
-- [ ] "YENİ" etiketi: son çalıştırmadan beri ilk kez görülenler. Son tarihi geçenleri gizle
-- [ ] Sayfanın altına "N ilan tarandı, M elendi" satırı
+- [x] `profil.yaml`: ağırlıklı anahtar kelimeler (veri, SQL, Oracle, siber güvenlik, ERP, SAP, yazılım, iş analisti, yeni mezun, uzun dönem staj, MT…), eleme kelimeleri (kıdemli, senior, 3+ yıl…), konum (İstanbul / uzaktan / hibrit)
+- [x] Kural motoru: puan hesapla, eşik altını ve elenenleri çıkar
+- [x] Kategori atama (İş & MT / Staj / Burs / Sınav) ve sıralama (son tarih, puan)
+- [x] "YENİ" etiketi: son çalıştırmadan beri ilk kez görülenler. Son tarihi geçenleri gizle
+- [x] Sayfanın altına "N ilan tarandı, M elendi" satırı
 **Bitti sayılır:**
-- [ ] Senior ve İstanbul dışı ilanlar sayfada yok
-- [ ] Kuralları `profil.yaml`'dan değiştirince sonuç değişiyor
-- [ ] YENİ etiketi doğru çalışıyor
+- [x] Senior ve İstanbul dışı ilanlar sayfada yok
+- [x] Kuralları `profil.yaml`'dan değiştirince sonuç değişiyor
+- [x] YENİ etiketi doğru çalışıyor
 
 ## Sprint 4: Kaynakları genişletme
 **Hedef:** Kamu, sınav, burs ve hedef şirket kaynakları eklenmiş durumda.
