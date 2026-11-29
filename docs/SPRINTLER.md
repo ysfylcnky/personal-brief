@@ -21,9 +21,9 @@
 - [x] Ham listeyi basit HTML'e bas (tasarım henüz önemli değil, link çalışsın)
 - [x] Workflow'a cron ekle (3 günde bir 07:00 İstanbul = 04:00 UTC). Çalışma sonunda güncellenen `ilanlar.json` repoya commit edilsin
 **Bitti sayılır:**
-- [ ] Sayfada gerçek Youthall ilanları ve çalışan linkleri görünüyor
+- [x] Sayfada gerçek Youthall ilanları ve çalışan linkleri görünüyor
 - [x] İkinci çalıştırmada aynı ilanlar tekrar eklenmiyor
-- [ ] Cron tanımlı, elle tetikleme de çalışıyor
+- [x] Cron tanımlı, elle tetikleme de çalışıyor
 
 ## Sprint 2: Tasarım
 **Hedef:** `docs/TASARIM.md` kurallarına uyan, gazete görünümlü, linkli ve mobil uyumlu nihai şablon.
